@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ramo de Girasoles Animados</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: #b89964; 
+            background-image: radial-gradient(circle at 50% 0%, #b89964, #c2beb3 90%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        #bouquet {
+            position: relative;
+            width: min(90vw, 350px);
+            height: 150vh;
+            bottom: 0;
+        }
+
+        .sunflower {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            transform-origin: bottom center;
+        }
+        
+        #sunflower-1 {
+            bottom: 25%;
+            left: 50%;
+            transform: translateX(-50%) scale(1.1);
+            z-index: 2;
+        }
+
+        #sunflower-2 {
+            bottom: 10%;
+            left: 0;
+            transform: rotate(-25deg);
+        }
+
+        #sunflower-3 {
+            bottom: 10%;
+            right: 0;
+            transform: rotate(25deg);
+        }
+
+        .center {
+            position: absolute;
+            width: 45%;
+            height: 45%;
+            top: 90%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle at 30% 30%, #5d4037 2px, transparent 3px),
+                        radial-gradient(circle at 70% 70%, #4e342e 2px, transparent 3px),
+                        radial-gradient(circle, #6d4c41, #3e2723);
+            background-size: 12px 12px, 12px 12px, 100% 100%;
+            border-radius: 50%;
+            z-index: 3;
+            box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.6),
+                        0 0 8px rgba(0, 0, 0, 0.4);
+        }
+
+        .petals {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            animation: spin 90s linear infinite alternate; 
+        }
+
+        .petals-back {
+            transform: rotate(15deg) scale(0.95);
+            z-index: 1;
+        }
+
+        .petal {
+            position: absolute;
+            width: 30%;
+            height: 80%;
+            top: 10%;
+            left: 35%;
+            background: linear-gradient(to bottom, #ffc107, #ffa000);
+            border-radius: 50% 50% 0 0;
+            transform-origin: bottom center;
+            box-shadow: inset 0 -3px 5px rgba(216, 142, 19, 0.5);
+        }
+        
+        .petals-back .petal {
+             background: linear-gradient(to bottom, #ffb300, #ff8f00);
+        }
+
+        .petal:nth-child(1) { transform: rotate(0deg); }
+        .petal:nth-child(2) { transform: rotate(30deg); }
+        .petal:nth-child(3) { transform: rotate(60deg); }
+        .petal:nth-child(4) { transform: rotate(90deg); }
+        .petal:nth-child(5) { transform: rotate(120deg); }
+        .petal:nth-child(6) { transform: rotate(150deg); }
+        .petal:nth-child(7) { transform: rotate(180deg); }
+        .petal:nth-child(8) { transform: rotate(210deg); }
+        .petal:nth-child(9) { transform: rotate(240deg); }
+        .petal:nth-child(10) { transform: rotate(270deg); }
+        .petal:nth-child(11) { transform: rotate(300deg); }
+        .petal:nth-child(12) { transform: rotate(330deg); }
+
+        .stem {
+            position: absolute;
+            bottom: -250px; 
+            left: 49%;
+            width: 20px;
+            height: 250px;
+            background: linear-gradient(to right, #558b2f, #33691e);
+            z-index: 0;
+            border-radius: 4px 4px 0 0;
+        }
+
+        .falling-petal {
+            position: fixed;
+            top: -50px;
+            width: 20px;
+            height: 35px;
+            background: linear-gradient(to bottom, #ffeb3b, #fbc02d);
+            border-radius: 50% 50% 0 0;
+            opacity: 0.9;
+            animation: fall linear infinite;
+            z-index: 10;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotateZ(0deg) rotateX(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotateZ(360deg) rotateX(180deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(5deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="bouquet">
+        <div id="sunflower-2" class="sunflower">
+            <div class="stem"></div>
+            <div class="center"></div>
+            <div class="petals petals-back">
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+            </div>
+            <div class="petals">
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+            </div>
+        </div>
+        <div id="sunflower-3" class="sunflower">
+            <div class="stem"></div>
+            <div class="center"></div>
+             <div class="petals petals-back">
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+            </div>
+            <div class="petals">
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+            </div>
+        </div>
+        <div id="sunflower-1" class="sunflower">
+            <div class="stem"></div>
+            <div class="center"></div>
+             <div class="petals petals-back">
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+            </div>
+            <div class="petals">
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            setInterval(createFallingPetal, 400); 
+        });
+
+        function createFallingPetal() {
+            const petal = document.createElement('div');
+            petal.className = 'falling-petal';
+            petal.style.left = `${Math.random() * window.innerWidth}px`;
+            petal.style.animationDuration = `${Math.random() * 7 + 8}s`;
+            petal.style.animationDelay = `${Math.random() * 2}s`;
+            const scale = Math.random() * 0.5 + 0.5;
+            const rotation = Math.random() * 60 - 30;
+            petal.style.transform = `scale(${scale}) rotate(${rotation}deg)`;
+            document.body.appendChild(petal);
+
+            setTimeout(() => {
+                petal.remove();
+            }, 15000); 
+        }
+    </script>
+
+</body>
+</html>
